@@ -1,7 +1,10 @@
+import os
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker,declarative_base
-DATABASE_URL="mysql+pymysql://root:toor@localhost:3306/students_db"
-engine=create_engine(DATABASE_URL)
+from dotenv import load_dotenv
+load_dotenv()
+DATABASE_URL=os.getenv("DATABASE_URL")
+engine=create_engine(DATABASE_URL,pool_pre_ping=True,connect_args={"ssl":{}})
 SessionLocal=sessionmaker(
     autoflush=False,
     autocommit=False,
